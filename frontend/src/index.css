@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Roboto", "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "DM Sans", "Roboto", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Material Design 3 (soft eye-friendly tonal tokens) */
+:root {
+  --md-bg: #eef2f6;
+  --md-surface: #f7f9fc;
+  --md-surface-container: #e8eef5;
+  --md-surface-container-high: #dfe7f0;
+  --md-on-surface: #20262e;
+  --md-on-surface-variant: #596270;
+  --md-outline: #c7d0dc;
+  --md-outline-variant: #d8e0ea;
+  --md-primary: #33679e;
+  --md-on-primary: #f7f9fc;
+  --md-primary-container: #d3e3f7;
+  --md-on-primary-container: #14365c;
+  --md-elevation-1: 0 1px 2px rgba(25, 35, 50, 0.06), 0 1px 3px 1px rgba(25, 35, 50, 0.04);
+  --md-elevation-2: 0 2px 6px 2px rgba(25, 35, 50, 0.08), 0 1px 2px rgba(25, 35, 50, 0.06);
+  --md-elevation-3: 0 6px 20px rgba(20, 30, 46, 0.14), 0 2px 6px rgba(20, 30, 46, 0.08);
+  color-scheme: light;
+}
+
+.dark {
+  --md-bg: #13161c;
+  --md-surface: #1a1e26;
+  --md-surface-container: #20252f;
+  --md-surface-container-high: #282f3b;
+  --md-on-surface: #e1e5ec;
+  --md-on-surface-variant: #9aa3b2;
+  --md-outline: #444d5c;
+  --md-outline-variant: #2f3642;
+  --md-primary: #9fc4f2;
+  --md-on-primary: #102a46;
+  --md-primary-container: #244061;
+  --md-on-primary-container: #d3e4fa;
+  --md-elevation-1: 0 1px 2px rgba(0, 0, 0, 0.35), 0 1px 3px rgba(0, 0, 0, 0.25);
+  --md-elevation-2: 0 3px 8px rgba(0, 0, 0, 0.42), 0 1px 3px rgba(0, 0, 0, 0.28);
+  --md-elevation-3: 0 10px 28px rgba(0, 0, 0, 0.52);
+  color-scheme: dark;
+}
+
+html {
+  font-family: var(--font-sans);
+}
+
+body {
+  margin: 0;
+  background-color: var(--md-bg);
+  color: var(--md-on-surface);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.22s ease, color 0.22s ease;
+}
+
+.md-card {
+  background-color: var(--md-surface);
+  box-shadow: var(--md-elevation-1);
+}
+
+.md-card-tonal {
+  background-color: var(--md-surface-container);
+}
+
+.md-dialog {
+  background-color: var(--md-surface);
+  box-shadow: var(--md-elevation-3);
+}
+
+@keyframes mdFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-md-in {
+  animation: mdFadeIn 0.22s cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(89, 98, 112, 0.28);
+  border-radius: 999px;
+}
